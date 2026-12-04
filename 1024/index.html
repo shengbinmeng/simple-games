@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <title>1024 — Slide &amp; Merge</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">1024</span>
+          <span><strong>1024 Game</strong><small>A little luck, a lot of strategy.</small></span>
+        </div>
+        <div class="header-actions">
+          <label class="target-label" for="target-select">Target</label>
+          <select class="target-select" id="target-select" aria-label="Winning tile">
+            <option value="64">64</option>
+            <option value="128">128</option>
+            <option value="256" selected>256</option>
+            <option value="512">512</option>
+            <option value="1024">1024</option>
+          </select>
+          <button class="new-game-button" id="new-game" type="button">
+            ↻ <span>New game</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="play-area" aria-label="1024 game">
+        <div class="play-area-header">
+          <div class="play-area-heading">
+            <p class="subtitle" id="goal-copy">Slide the tiles. Match the numbers. Find your way to 256.</p>
+            <span class="status" id="status" aria-live="polite">Your next move is waiting.</span>
+          </div>
+          <div class="best-time" aria-label="Game times">
+            <div class="score-card">
+              <span class="score-label">TIME</span>
+              <span class="score-value" id="elapsed-time">0:00</span>
+            </div>
+            <div class="score-card best-card">
+              <span class="score-label">BEST TIME</span>
+              <span class="score-value" id="best-time">--:--</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <div class="board" id="board" role="grid" aria-label="Game board"></div>
+          <div class="game-overlay" id="overlay" hidden>
+            <div class="overlay-card">
+              <span class="overlay-mark" id="overlay-mark">✦</span>
+              <h2 id="overlay-title">Nice work!</h2>
+              <p id="overlay-copy"></p>
+              <div class="overlay-actions">
+                <button class="continue-button" id="continue-game" type="button">Continue to play</button>
+                <button class="overlay-new-game" id="overlay-new-game" type="button">Start a new game</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="under-board">
+          <p class="how-to"><span class="key-icon">↔</span> Use your <strong>arrow keys</strong> or <strong>W A S D</strong> to move</p>
+          <p class="mobile-hint">Swipe in any direction to move tiles</p>
+          <div class="legend"><span class="legend-dot"></span> Every move brings a new tile.</div>
+        </div>
+      </section>
+      <footer>Made for curious minds <span>·</span> Take your time</footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
