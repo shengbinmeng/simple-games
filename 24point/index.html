@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <title>24 Points — Number Puzzle</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">24</span>
+          <span><strong>24 Points</strong><small>A little arithmetic goes a long way.</small></span>
+        </div>
+        <button class="new-game-button" id="new-puzzle" type="button">↻ <span>New puzzle</span></button>
+      </header>
+
+      <section class="play-area" aria-label="24 points game">
+        <header class="play-area-header">
+          <div>
+            <p class="subtitle">Use all four numbers, once each, to make 24.</p>
+            <span class="status" id="status" role="status" aria-live="polite">Choose a number to start.</span>
+          </div>
+        </header>
+
+        <div class="number-grid" id="numbers" aria-label="Available numbers"></div>
+        <p class="solution" id="solution" hidden></p>
+
+        <div class="operations" aria-label="Choose an arithmetic operation">
+          <button class="operation-button" type="button" data-operation="+" aria-label="Add">+</button>
+          <button class="operation-button" type="button" data-operation="−" aria-label="Subtract">−</button>
+          <button class="operation-button" type="button" data-operation="×" aria-label="Multiply">×</button>
+          <button class="operation-button" type="button" data-operation="÷" aria-label="Divide">÷</button>
+        </div>
+
+        <div class="play-area-footer">
+          <p class="how-to">Pick a number, choose an operation, then pick another number.</p>
+          <button class="undo-button" id="undo" type="button" disabled>Undo move</button>
+        </div>
+      </section>
+      <footer>Made for curious minds <span>·</span> Take your time</footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
