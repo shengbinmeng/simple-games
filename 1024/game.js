@@ -201,7 +201,7 @@
     continueButton.hidden = !isWin || targetElement.selectedIndex === targetElement.options.length - 1;
     overlay.classList.toggle("win", isWin);
     overlay.classList.toggle("no-moves", !isWin);
-    viewBoardButton.hidden = isWin;
+    viewBoardButton.hidden = isWin && targetElement.selectedIndex !== targetElement.options.length - 1;
     overlay.hidden = false;
     statusElement.textContent = title;
   }
