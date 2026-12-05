@@ -135,13 +135,13 @@ button { font: inherit; }
 .new-game-button:active { transform: translateY(0); }
 .new-game-button[hidden] { display: none; }
 
-.board-wrap { position: relative; width: min(100%, 560px); margin: 0 auto; }
+.board-wrap { position: relative; width: min(100%, 500px); margin: 0 auto; }
 .board {
   display: grid;
   width: 100%;
   aspect-ratio: 1;
   grid-template: repeat(4, 1fr) / repeat(4, 1fr);
-  gap: clamp(6px, 1.4vw, 10px);
+  gap: clamp(4px, 3vw, 8px);
   padding: clamp(9px, 1.8vw, 14px);
   border: 1px solid #e8e7de;
   border-radius: 16px;
@@ -212,10 +212,11 @@ button { font: inherit; }
 .overlay-card p { margin: 0 0 18px; color: var(--muted); font-size: 12px; line-height: 1.55; }
 .game-overlay.win .overlay-card { width: min(90%, 420px); padding: 36px 32px 28px; }
 .game-overlay.win .overlay-mark { font-size: 28px; }
-.game-overlay.win .overlay-card h2 { margin: 10px 0 8px; font-size: clamp(34px, 6vw, 46px); }
+.game-overlay.win .overlay-card h2 { margin: 10px 0 8px; color: var(--green-dark); font-size: clamp(34px, 6vw, 46px); }
 .game-overlay.win .overlay-card p { margin-bottom: 22px; font-size: 15px; }
+.game-overlay.no-moves .overlay-card h2 { color: #a94f3c; }
 .overlay-actions { display: flex; flex-direction: column; gap: 10px; }
-.overlay-new-game, .continue-button {
+.overlay-new-game, .continue-button, .view-board-button {
   display: flex;
   width: 100%;
   min-height: 46px;
@@ -232,9 +233,9 @@ button { font: inherit; }
   cursor: pointer;
   transition: .18s ease;
 }
-.overlay-new-game:hover, .continue-button:hover { border-color: var(--green); color: var(--green-dark); transform: translateY(-1px); }
-.overlay-new-game:active, .continue-button:active { transform: translateY(0); }
-.continue-button[hidden] { display: none; }
+.overlay-new-game:hover, .continue-button:hover, .view-board-button:hover { border-color: var(--green); color: var(--green-dark); transform: translateY(-1px); }
+.overlay-new-game:active, .continue-button:active, .view-board-button:active { transform: translateY(0); }
+.continue-button[hidden], .view-board-button[hidden] { display: none; }
 
 footer { margin-top: 26px; color: #929b94; font-size: 11px; text-align: center; }
 footer span { padding: 0 5px; color: #b6beb7; }

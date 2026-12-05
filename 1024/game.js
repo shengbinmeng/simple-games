@@ -11,6 +11,7 @@
   const overlayCopy = document.querySelector("#overlay-copy");
   const overlayMark = document.querySelector("#overlay-mark");
   const continueButton = document.querySelector("#continue-game");
+  const viewBoardButton = document.querySelector("#view-board");
   const cells = [];
 
   let grid;
@@ -104,7 +105,7 @@
     timerInterval = window.setInterval(updateElapsedTime, 1000);
     updateElapsedTime();
     overlay.hidden = true;
-    overlay.classList.remove("win");
+    overlay.classList.remove("win", "no-moves");
     statusElement.textContent = "Your next move is waiting.";
     updateBestTime();
     addRandomTile();
@@ -199,6 +200,8 @@
     overlayMark.textContent = mark;
     continueButton.hidden = !isWin || targetElement.selectedIndex === targetElement.options.length - 1;
     overlay.classList.toggle("win", isWin);
+    overlay.classList.toggle("no-moves", !isWin);
+    viewBoardButton.hidden = isWin;
     overlay.hidden = false;
     statusElement.textContent = title;
   }
@@ -239,6 +242,7 @@
     startGame();
   });
   document.querySelector("#overlay-new-game").addEventListener("click", startGame);
+  viewBoardButton.addEventListener("click", () => { overlay.hidden = true; });
   continueButton.addEventListener("click", () => {
     const nextTarget = targetElement.options[targetElement.selectedIndex + 1];
     if (!nextTarget) return;
